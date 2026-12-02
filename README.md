@@ -47,6 +47,14 @@ Hover over a planet to read it, and click it for details. Use **Esc** or **←**
 | `.csv` | Uses a `text` (or `quote`/`note`/`content`) column, plus `author` and `type` columns if present. Otherwise it uses the first column. |
 | `.json` | An array of strings, or objects with `text`/`quote`, `author`, `type`. |
 
+### Sharing a starter copy
+
+`dist-starter/index.html` is the same page, published as a separate artifact for other people. Each
+person who opens it starts with sample quotes. Their notes are saved in their own private storage,
+which nobody else can read, including the artifact's owner. Invite them by email as an editor,
+because claude.ai only lets invited editors, or members of your own organization, save notes on an
+artifact.
+
 ### Publishing as a claude.ai page
 
 `python3 build-artifact.py` writes `dist/index.html`, which is the same page without the outer

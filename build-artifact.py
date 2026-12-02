@@ -1,4 +1,8 @@
-"""Make the claude.ai-publishable copy of index.html (dist/index.html).
+"""Make the claude.ai-publishable copies of index.html.
+
+dist/index.html is your own page; dist-starter/index.html is the same page,
+published as a separate artifact to share with other people (each person's
+notes stay private to them).
 
 claude.ai wraps a published page in its own <html>/<head>/<body> skeleton,
 so this strips ours. nn.js and parse.js are published beside it.
@@ -11,4 +15,6 @@ for pat in [r'<!doctype html>\s*', r'<html[^>]*>\s*', r'<head>\s*', r'</head>\s*
     out = re.sub(pat, '', out, flags=re.I)
 dist = pathlib.Path(__file__).with_name('dist'); dist.mkdir(exist_ok=True)
 (dist / 'index.html').write_text(out)
-print('wrote', dist / 'index.html')
+starter = pathlib.Path(__file__).with_name('dist-starter'); starter.mkdir(exist_ok=True)
+(starter / 'index.html').write_text(out)
+print('wrote', dist / 'index.html', 'and', starter / 'index.html')

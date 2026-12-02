@@ -706,7 +706,7 @@ function renderPanel() {
     $('listTitle').textContent = 'Galaxies';
     model.galaxies.forEach((x, i) => li(`<span class="dot" style="background:var(--star)"></span><span class="t">${esc(x.name)}</span><span class="badge">${x.mode === 'manual' ? 'named suns' : 'net-sorted'}</span><span class="n">${x.count}</span>`,
       () => go({ level: 'galaxy', galaxy: x.id }, galaxyPos(i))));
-    if (!sampleMode) btn('New galaxy', () => openForm('galaxy'));
+    btn('New galaxy', () => openForm('galaxy'));   // works from the first visit: your first galaxy replaces the samples
   } else if (view.level === 'galaxy') {
     $('listTitle').textContent = `Suns in ${g.name}`;
     const ps = sunPositions(g);
@@ -761,7 +761,7 @@ $('formOk').onclick = () => {
   if (!name) { $('levelMsg').textContent = 'Give it a name first.'; return; }
   const g = findGalaxy(view.galaxy), writes = [];
   if (formMode === 'galaxy') {
-    for (const x of model.galaxies) if (x.doc.implicit) writes.push(realize(x));
+    if (!sampleMode) for (const x of model.galaxies) if (x.doc.implicit) writes.push(realize(x));
     writes.push({ id: rid('g'), kind: 'galaxy', name, mode: $('formMode').value, created: Date.now() });
   } else if (formMode === 'sun') writes.push({ id: rid('s'), kind: 'sun', galaxy: g.id, name, created: Date.now() });
   else if (formMode === 'renameGalaxy') writes.push({ ...(g.doc.implicit ? realize(g) : g.doc), name });
